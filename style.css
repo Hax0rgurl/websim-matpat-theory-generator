@@ -1,0 +1,397 @@
+.length-control {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  margin: 20px 0;
+  padding: 10px;
+  background: #2a2a2a;
+  border-radius: 5px;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.3);
+}
+
+.length-control label {
+  color: #ffff00;
+  font-weight: bold;
+  text-shadow: 0 0 5px #ffff00;
+}
+
+.length-slider {
+  width: 200px;
+  accent-color: #ffff00;
+  cursor: pointer;
+}
+
+#length-value {
+  min-width: 100px;
+  color: #ffff00;
+  font-weight: bold;
+  text-shadow: 0 0 5px #ffff00;
+}
+
+#theory-container {
+  position: relative;
+  padding-bottom: 60px;
+  max-height: 70vh;
+  overflow-y: auto;
+  scroll-behavior: smooth;
+  margin-bottom: 20px;
+}
+
+.continue-btn {
+  display: block;
+  margin: 20px auto;
+  position: sticky;
+  bottom: 10px;
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10;
+  background: #ffff00;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.1em;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: 'Bangers', cursive;
+  letter-spacing: 1px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 10px rgba(255, 255, 0, 0.5);
+}
+
+.continue-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 0, 0.7);
+}
+
+.matpat-image.talking {
+  animation: talking 0.5s ease-in-out infinite;
+}
+
+@keyframes talking {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-5px); }
+}
+
+.settings-btn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  background: #ffff00;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.2em;
+  cursor: pointer;
+  border-radius: 5px;
+  z-index: 1000;
+  font-family: 'Bangers', cursive;
+  transition: all 0.3s ease;
+}
+
+.settings-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 0, 0.5);
+}
+
+.version-history-btn {
+  position: fixed;
+  top: 20px;
+  right: 100px;
+  background: #ffff00;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  font-size: 1.2em;
+  cursor: pointer;
+  border-radius: 5px;
+  z-index: 1000;
+  font-family: 'Bangers', cursive;
+  transition: all 0.3s ease;
+}
+
+.version-history-btn:hover {
+  transform: scale(1.05);
+  box-shadow: 0 0 15px rgba(255, 255, 0, 0.5);
+}
+
+:root {
+  /* @tweakable Controls width of settings modal content (% of viewport width) */
+  --settings-modal-width: 80%;
+  /* @tweakable Controls maximum width of settings modal content (px) */
+  --settings-modal-max-width: 800px;
+  /* @tweakable Controls vertical offset of settings modal from top (px) */
+  --settings-modal-top-offset: 50px;
+  /* @tweakable Controls max height of settings dialog content (px) */
+  --settings-dialog-max-height: 600px;
+  /* @tweakable Background color of the settings window */
+  --settings-window-background-color: #2a2a2a;
+  /* @tweakable Backdrop opacity for the settings window */
+  --settings-window-backdrop-opacity: 0.8;
+  /* @tweakable Version history dialog width */
+  --version-history-width: 70%;
+  /* @tweakable Version history dialog max width */
+  --version-history-max-width: 700px;
+  /* @tweakable Version history dialog background color */
+  --version-history-background-color: #2a2a2a;
+  /* @tweakable Version history dialog backdrop opacity */
+  --version-history-backdrop-opacity: 0.5;
+  /* @tweakable Help button top offset (px) */
+  --help-btn-top-offset: 20px;
+  /* @tweakable Help button left offset (px) */
+  --help-btn-left-offset: 20px;
+  /* @tweakable Help button size (px) */
+  --help-btn-size: 50px;
+  /* @tweakable Help button background color */
+  --help-button-bg-color: #ffff00;
+  /* @tweakable Help button icon color */
+  --help-button-icon-color: black;
+  /* @tweakable Help modal width (% of viewport width) */
+  --help-modal-width: 80%;
+  /* @tweakable Help modal max width (px) */
+  --help-modal-max-width: 800px;
+  /* @tweakable Help modal padding (px) */
+  --help-modal-padding: 20px;
+  /* @tweakable Help modal background color */
+  --help-modal-bg-color: #2a2a2a;
+  /* @tweakable Help modal text color */
+  --help-modal-text-color: white;
+  /* @tweakable Help modal backdrop opacity */
+  --help-modal-backdrop-opacity: 0.8;
+}
+
+/* new dialog-based settings window */
+.settings-dialog {
+  width: var(--settings-modal-width);
+  max-width: var(--settings-modal-max-width);
+  max-height: var(--settings-dialog-max-height);
+  border: none;
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--settings-window-background-color);
+  color: white;
+  box-shadow: 0 0 20px rgba(255,255,0,0.3);
+  overflow-y: auto;
+}
+
+/* semi‑transparent backdrop behind dialog */
+.settings-dialog::backdrop {
+  background: rgba(0, 0, 0, var(--settings-window-backdrop-opacity));
+}
+
+.settings-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+}
+
+.settings-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+}
+
+.settings-tabs {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.tab-btn {
+  padding: 10px 20px;
+  background: #3a3a3a;
+  border: none;
+  color: white;
+  cursor: pointer;
+  border-radius: 5px;
+  transition: all 0.3s ease;
+}
+
+.tab-btn.active {
+  background: #ffff00;
+  color: black;
+}
+
+.tab-content {
+  display: none;
+  padding: 20px;
+}
+
+.tab-content.active {
+  display: block;
+}
+
+.setting-option {
+  margin-bottom: 15px;
+}
+
+.setting-option label {
+  display: block;
+  margin-bottom: 5px;
+}
+
+.setting-option input[type="range"],
+.setting-option input[type="color"],
+.setting-option select {
+  width: 100%;
+  padding: 5px;
+  border-radius: 5px;
+}
+
+.settings-footer {
+  margin-top: 20px;
+  text-align: center;
+}
+
+#resetSettings {
+  background: #ff4444;
+  color: white;
+  border: none;
+  padding: 10px 20px;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+#resetSettings:hover {
+  background: #ff6666;
+}
+
+.update-log {
+  max-height: 300px;
+  overflow-y: auto;
+}
+
+.version {
+  margin-bottom: 20px;
+}
+
+.version h4 {
+  color: #ffff00;
+  margin-bottom: 10px;
+}
+
+.version ul {
+  list-style: disc;
+  margin-left: 20px;
+}
+
+.high-contrast {
+  background: #000000;
+  color: #ffffff;
+}
+
+.high-contrast #theory-container {
+  background: #ffffff;
+  color: #000000;
+}
+
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 20px;
+  padding-bottom: 10px;
+  border-bottom: 2px solid rgba(255, 255, 0, 0.3);
+}
+
+.modal-close {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 24px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+}
+
+.modal-close:hover {
+  color: #ffff00;
+  transform: scale(1.1);
+}
+
+.version-history-dialog {
+  width: var(--version-history-width, 70%);
+  max-width: var(--version-history-max-width, 700px);
+  border: none;
+  border-radius: 10px;
+  padding: 20px;
+  background: var(--version-history-background-color, #2a2a2a);
+  color: white;
+  box-shadow: 0 0 20px rgba(255,255,0,0.3);
+}
+
+.version-history-dialog::backdrop {
+  background: rgba(0,0,0,var(--version-history-backdrop-opacity, 0.5));
+}
+
+.post-theory-controls {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  margin: 20px auto;
+  width: 80%;
+}
+
+.post-theory-controls button {
+  background: #ffff00;
+  color: black;
+  border: none;
+  padding: 10px 20px;
+  cursor: pointer;
+  border-radius: 5px;
+  font-family: 'Bangers', cursive;
+  font-size: 1em;
+  transition: transform 0.2s;
+}
+
+.post-theory-controls button:hover {
+  transform: scale(1.05);
+}
+
+.post-theory-controls textarea {
+  width: 100%;
+  padding: 10px;
+  border-radius: 5px;
+  border: 2px solid #ffff00;
+  background: #2a2a2a;
+  color: white;
+  resize: vertical;
+}
+
+.help-btn {
+  position: fixed;
+  top: var(--help-btn-top-offset);
+  left: var(--help-btn-left-offset);
+  width: var(--help-btn-size);
+  height: var(--help-btn-size);
+  background: var(--help-button-bg-color);
+  color: var(--help-button-icon-color);
+  border: none;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 1.2em;
+  z-index: 1000;
+  box-shadow: 0 0 10px rgba(255,255,0,0.3);
+}
+
+.help-dialog {
+  width: var(--help-modal-width);
+  max-width: var(--help-modal-max-width);
+  border: none;
+  border-radius: 10px;
+  padding: var(--help-modal-padding);
+  background: var(--help-modal-bg-color);
+  color: var(--help-modal-text-color);
+  box-shadow: 0 0 20px rgba(255,255,255,0.3);
+}
+
+.help-dialog::backdrop {
+  background: rgba(0,0,0,var(--help-modal-backdrop-opacity));
+}
